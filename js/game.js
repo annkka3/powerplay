@@ -58,7 +58,7 @@ const SHIFTS = [
 const shiftDone = (id, d) => !!(S.days[d || today()] && S.days[d || today()].sh && S.days[d || today()].sh[id]);
 function markShift(id) {
   const d = dayRec(); const was = Object.keys(d.sh).length;
-  if (!d.sh[id]) { d.sh[id] = Date.now(); }
+  if (!d.sh[id]) { d.sh[id] = Date.now();window.dispatchEvent(new CustomEvent('family-result-v1',{detail:{shifts:1}})); }
   const all = SHIFTS.every(s => d.sh[s.id]);
   if (all && was < 3 && !d.full) { d.full = 1; addXP(XP.day); }
   d.t = Date.now(); Dirty.main = true;

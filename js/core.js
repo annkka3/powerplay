@@ -101,7 +101,7 @@ function logEvent(kind, id, ok, extra) {
   if (S.log.length > 400) S.log = S.log.slice(-400);
   Dirty.gr = true;
 }
-function countAnswer(ok) { const d = dayRec(); d.a++; if (ok) d.k++; tick(); }
+function countAnswer(ok) {window.dispatchEvent(new CustomEvent('family-result-v1',{detail:{answers:1,correct:+!!ok}})); const d = dayRec(); d.a++; if (ok) d.k++; tick(); }
 
 /* ---------- spaced repetition for words and irregular verbs (Leitner boxes) ---------- */
 // box 1..6 → interval in days; box ≥5 counts as learned
